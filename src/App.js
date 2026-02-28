@@ -1,9 +1,18 @@
 import logo from './logo.svg';
 import './App.css';
 import { useState, useEffect } from 'react';
+import React from 'react';
+import { ReactionBarSelector } from '@charkour/react-reactions';
+
+
+//npm reaction bar component
+const Component = (Reaction) => {
+  return <ReactionBarSelector />;
+};
 
 
 
+//Header component
 function Header(props) {
   return (
     <header>
@@ -13,26 +22,46 @@ function Header(props) {
   );
 }
 
+
+//Search component
 function Search(props) {
   const submit = (e) => {
     e.preventDefault();
   };
   return (
-    <form onSubmit={submit}>
-      <input type="search" placeholder="Choose your ingredient..." />
+    <form id="search" onSubmit={submit}>
+      <input type="search" placeholder="current value of..." />
       <button>{props.search}</button>
     </form>
   )
 }
 
-function Main(props) {
+
+//Display data
+function DisplayCoin(data) {
   return (
-    <main>
-    </main>
-  );
+    <div>
+      <h1>hello</h1>
+      <button>Test</button>
+    </div>
+  )
+}
+
+//fetch request
+function GetData() {
+  const [data, setData] = useState("Bitcoin");
+  useEffect(() => {
+    fetch(`https://api.coinlore.net/api/tickers/?start=100&limit=100`)
+    .then((response) => response.json())
+    .then(setData);}, []);
+    console.log(data);
+    if (data)
+      return (
+    <DisplayCoin name={data.name} />)
 }
 
 
+//Footer component
 function Footer(props) {
   return (
     <footer>
@@ -41,13 +70,17 @@ function Footer(props) {
   )
 }
 
+
+
+//Output
 function App() {
+  //fetch request
+
   return (
     <div>
-      <Header title="Eat Your Food" text="and like it." />
+      <Header title="Current value of cryptocurrencies" text="find the value of your favorite coin" />
       <Search search="search" />
-      <Main text="and like it."/>
-      <Footer footer="Copyright ddreamwaxx " />
+      <Footer footer=" ddreamwaxx.com © "/>
     </div>
   );
 }
